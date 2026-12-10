@@ -85,16 +85,11 @@ public class StudentService {
         studentRepository.delete(studentTodelete);
     }
 
-    public boolean deleteStudentSoft(Long id) {
-        Optional<Student> existingStudent = studentRepository.findByIdAndDeletedIsFalse(id);
+    public void deleteStudentSoft(Long id) {
+        Student studentToDelete = studentRepository.findByIdAndDeletedIsFalse(id).orElseThrow(() -> new ResourceNotFoundException(id + "id dont exist"));
 
-        if (existingStudent.isEmpty()) return false;
-
-        Student studentToSave = existingStudent.get();
-        studentToSave.setDeleted(true);
-        studentRepository.save(studentToSave);
-
-        return true;
+        studentToDelete.setDeleted(true);
+        studentRepository.save(studentToDelete);
     }
 
     private Student mapToEntity(createStudentRequestDTO studentRequestDTO) {
