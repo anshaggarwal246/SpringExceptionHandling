@@ -63,20 +63,18 @@ public class StudentService {
     }
 
     public updateStudentResponseDto updateStudent(Long id, updateStudentRequestDto student) {
-        Optional<Student> existingStudent = studentRepository.findByIdAndDeletedIsFalse(id);
+        Student existingStudent = studentRepository.findByIdAndDeletedIsFalse(id)
+                .orElseThrow(() -> new ResourceNotFoundException(id + " dont exist"));
 
-        if (existingStudent.isEmpty()) return null;
-
-        Student studentToSave = existingStudent.get();
-
-        studentToSave.setName(student.getName());
-        studentToSave.setRollNo(student.getRollNo());
+//        Student studentToSave = existingStudent;
+        existingStudent.setName(student.getName());
+        existingStudent.setRollNo(student.getRollNo());
 //         studentToSave.setEmail(student.getEmail());
-        studentToSave.setAge(student.getAge());
-        studentToSave.setSubject(student.getSubject());
-        studentToSave.setUpdatedAt(LocalDateTime.now());
+        existingStudent.setAge(student.getAge());
+        existingStudent.setSubject(student.getSubject());
+        existingStudent.setUpdatedAt(LocalDateTime.now());
 
-        Student savedStudent = studentRepository.save(studentToSave);
+        Student savedStudent = studentRepository.save(existingStudent);
         return mapToUpdateDto(savedStudent);
     }
 
