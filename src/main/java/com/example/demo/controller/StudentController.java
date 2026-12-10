@@ -52,7 +52,7 @@ public class StudentController {
     public ResponseEntity<List<createStudentResponseDto>> getAllStudent() {
         List<createStudentResponseDto> studentList = studentService.getAllStudent();
 
-        if (studentList.isEmpty()) return ResponseEntity.notFound().build();
+//        if (studentList.isEmpty()) return ResponseEntity.notFound().build();
         return ResponseEntity.ok(studentList);
 
     }
