@@ -1,0 +1,62 @@
+package com.example.demo.dto;
+
+import java.time.LocalDateTime;
+import java.util.Map;
+
+public class ValidationExceptionResponseDto {
+    private LocalDateTime timestamp;
+    private int statusCode;
+    private String error;
+    private String message;
+    private String path;
+    private Map<String, String> fieldErrors;
+
+    public ValidationExceptionResponseDto(int statusCode, LocalDateTime timestamp, String error, String message, String path, Map<String, String> fieldErrors) {
+        this.statusCode = statusCode;
+        this.timestamp = timestamp;
+        this.error = error;
+        this.message = message;
+        this.path = path;
+        this.fieldErrors = fieldErrors;
+    }
+
+    public LocalDateTime getTimestamp() {
+        return timestamp;
+    }
+
+    public void setTimestamp(LocalDateTime timestamp) {
+        this.timestamp = timestamp;
+    }
+
+    public int getStatusCode() {
+        return statusCode;
+    }
+
+    public void setStatusCode(int statusCode) {
+        this.statusCode = statusCode;
+    }
+
+    public String getError() {
+        return error;
+    }
+
+    public void setError(String error) {
+        this.error = error;
+    }
+
+    public String getMessage() {
+        return message;
+    }
+
+    public void setMessage(String message) {
+        this.message = message;
+    }
+
+    public String getPath() {
+        return path;
+    }
+
+    public void setPath(String path) {
+        this.path = path;
+    }
+}
