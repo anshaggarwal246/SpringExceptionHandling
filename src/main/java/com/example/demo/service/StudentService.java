@@ -78,13 +78,11 @@ public class StudentService {
         return mapToUpdateDto(savedStudent);
     }
 
-    public boolean deleteStudent(Long id) {
-        Boolean isStudent = studentRepository.existsById(id);
+    public void deleteStudent(Long id) {
+        Student studentTodelete = studentRepository.
+                findById(id).orElseThrow(() -> new ResourceNotFoundException(id + "id dont exist"));
 
-        if (!isStudent) return false;
-
-        studentRepository.deleteById(id);
-        return true;
+        studentRepository.delete(studentTodelete);
     }
 
     public boolean deleteStudentSoft(Long id) {

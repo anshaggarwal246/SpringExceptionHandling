@@ -67,10 +67,9 @@ public class StudentController {
 
     @DeleteMapping
     public ResponseEntity<String> deleteStudent(@RequestParam Long id){
-        Boolean isDeleted = studentService.deleteStudent(id);
+        studentService.deleteStudent(id);
 
-        if(isDeleted) return ResponseEntity.ok("DELETED");
-        return ResponseEntity.notFound().build();
+        return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
     }
 
     //doesnt changed mapping for patch cuz there can be multiple meaning for patch request
