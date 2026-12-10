@@ -37,7 +37,7 @@ public class StudentService {
 
     public createStudentResponseDto getStudent(Long id) {
         Optional<Student> studentResp = studentRepository.findByIdAndDeletedIsFalse(id);
-        if(studentResp.isEmpty()) return null;
+//        if(studentResp.isEmpty()) return null;
 
         return maptoDto(studentResp.get());
     }

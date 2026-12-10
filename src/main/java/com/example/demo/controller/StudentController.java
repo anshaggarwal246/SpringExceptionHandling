@@ -44,7 +44,7 @@ public class StudentController {
         createStudentResponseDto studentResp = studentService.getStudent(id);
 
 //        if (!studentResp.isPresent()) return ResponseEntity.notFound().build();
-        if(studentResp == null) return ResponseEntity.notFound().build();
+//        if(studentResp == null) return ResponseEntity.notFound().build();
         return ResponseEntity.ok(studentResp);
     }
 
