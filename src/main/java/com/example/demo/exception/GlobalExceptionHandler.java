@@ -9,6 +9,12 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 //could be @ControllerAdvice -> if we may want to return the pages
 public class GlobalExceptionHandler {
 
+    @ExceptionHandler(DuplicateResourceException.class)
+    public ResponseEntity<String> handleRuntimeException(DuplicateResourceException ex){
+        return ResponseEntity.status(HttpStatus.CONFLICT)
+                .body(ex.getMessage());
+    }
+
     @ExceptionHandler(ResourceNotFoundException.class)
     public ResponseEntity<String> handleRuntimeException(ResourceNotFoundException ex){
         return ResponseEntity.status(HttpStatus.NOT_FOUND)

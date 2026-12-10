@@ -5,6 +5,7 @@ import com.example.demo.dto.createStudentResponseDto;
 import com.example.demo.dto.updateStudentRequestDto;
 import com.example.demo.dto.updateStudentResponseDto;
 import com.example.demo.entity.Student;
+import com.example.demo.exception.DuplicateResourceException;
 import com.example.demo.exception.ResourceNotFoundException;
 import com.example.demo.repository.StudentRepository;
 import org.springframework.stereotype.Component;
@@ -29,6 +30,11 @@ public class StudentService {
 
         //currently handling maping in service later on it will be inside in mapping class
         Student student = mapToEntity(studentRequestDTO);
+
+        if(emailExists(student))
+        {
+            throw new DuplicateResourceException(student.getEmail() + " already exist");
+        }
 
         Student studentResp = studentRepository.save(student);
 
@@ -143,6 +149,11 @@ public class StudentService {
         responseDto.setMessage("Message updated");
 
         return responseDto;
+    }
+
+    private boolean emailExists(Student student){
+        //need indexing or query will run longer
+        return studentRepository.existsByEmail(student.getEmail());
     }
 
 }
