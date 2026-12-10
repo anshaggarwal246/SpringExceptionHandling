@@ -26,7 +26,7 @@ public class StudentController {
         this.studentService = studentService;
     }
 
-    @PostMapping("/create")
+    @PostMapping
     public ResponseEntity<createStudentResponseDto> createStudent(@RequestBody @Valid createStudentRequestDTO studentRequestDTO) {
 
         //curretly student service will handle the mapping
@@ -39,8 +39,8 @@ public class StudentController {
     //two ways to getting anything -> path varibale and query parameters
     //but the thing in request para is that the variable name sending and receiving should be same
 
-    @GetMapping("/get")
-    public ResponseEntity<createStudentResponseDto> getStudent(@RequestParam Long id) {
+    @GetMapping("/{id}")
+    public ResponseEntity<createStudentResponseDto> getStudent(@PathVariable Long id) {
         createStudentResponseDto studentResp = studentService.getStudent(id);
 
 //        if (!studentResp.isPresent()) return ResponseEntity.notFound().build();
@@ -48,7 +48,7 @@ public class StudentController {
         return ResponseEntity.ok(studentResp);
     }
 
-    @GetMapping("/getAll")
+    @GetMapping
     public ResponseEntity<List<createStudentResponseDto>> getAllStudent() {
         List<createStudentResponseDto> studentList = studentService.getAllStudent();
 
@@ -57,7 +57,7 @@ public class StudentController {
 
     }
 
-    @PutMapping("/update")
+    @PutMapping
     public ResponseEntity<updateStudentResponseDto> updateStudent(@RequestParam Long id,
                                                                   @RequestBody updateStudentRequestDto student) {
         updateStudentResponseDto studentResp = studentService.updateStudent(id, student);
@@ -65,7 +65,7 @@ public class StudentController {
         return ResponseEntity.ok(studentResp);
     }
 
-    @DeleteMapping("/delete")
+    @DeleteMapping
     public ResponseEntity<String> deleteStudent(@RequestParam Long id){
         Boolean isDeleted = studentService.deleteStudent(id);
 
@@ -73,6 +73,7 @@ public class StudentController {
         return ResponseEntity.notFound().build();
     }
 
+    //doesnt changed mapping for patch cuz there can be multiple meaning for patch request
     @PatchMapping("/delete-soft")
     public ResponseEntity<String> deleteStudentSoft(@RequestParam Long id)
     {
