@@ -5,6 +5,7 @@ import com.example.demo.dto.createStudentResponseDto;
 import com.example.demo.dto.updateStudentRequestDto;
 import com.example.demo.dto.updateStudentResponseDto;
 import com.example.demo.entity.Student;
+import com.example.demo.exception.ResourceNotFoundException;
 import com.example.demo.repository.StudentRepository;
 import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
@@ -36,10 +37,11 @@ public class StudentService {
     }
 
     public createStudentResponseDto getStudent(Long id) {
-        Optional<Student> studentResp = studentRepository.findByIdAndDeletedIsFalse(id);
+        Student studentResp = studentRepository.findByIdAndDeletedIsFalse(id)
+                .orElseThrow(() -> new ResourceNotFoundException(id + " not found"));
 //        if(studentResp.isEmpty()) return null;
 
-        return maptoDto(studentResp.get());
+        return maptoDto(studentResp);
     }
 
     public List<createStudentResponseDto> getAllStudent() {
