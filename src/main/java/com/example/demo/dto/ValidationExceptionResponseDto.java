@@ -9,9 +9,18 @@ public class ValidationExceptionResponseDto {
     private String error;
     private String message;
     private String path;
+
+    public Map<String, String> getFieldErrors() {
+        return fieldErrors;
+    }
+
+    public void setFieldErrors(Map<String, String> fieldErrors) {
+        this.fieldErrors = fieldErrors;
+    }
+
     private Map<String, String> fieldErrors;
 
-    public ValidationExceptionResponseDto(int statusCode, LocalDateTime timestamp, String error, String message, String path, Map<String, String> fieldErrors) {
+    public ValidationExceptionResponseDto(LocalDateTime timestamp,int statusCode, String error, String message, String path, Map<String, String> fieldErrors) {
         this.statusCode = statusCode;
         this.timestamp = timestamp;
         this.error = error;
